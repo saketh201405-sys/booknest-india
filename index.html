@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BookNest India | Digital Book Store</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f7f6;color:#172b25}
+header{background:#123c30;color:white;padding:20px;text-align:center}
+header h1{font-size:28px}
+header p{margin-top:6px;color:#d4e9dd}
+nav{display:flex;justify-content:center;gap:20px;padding:15px;background:white;flex-wrap:wrap}
+nav a{text-decoration:none;color:#174c3b;font-weight:bold}
+.hero{background:#174c3b;color:white;text-align:center;padding:55px 20px}
+.hero h2{font-size:30px;margin-bottom:12px}
+.hero p{margin-bottom:20px}
+.search{display:block;margin:20px auto;padding:14px;width:90%;max-width:450px;border:1px solid #ccc;border-radius:10px;font-size:16px}
+h2.section{text-align:center;margin:30px 0 20px}
+.categories{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:0 15px}
+.categories button{padding:11px 17px;border:0;border-radius:20px;background:#dcebe3;color:#174c3b;font-weight:bold;cursor:pointer}
+.books{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:18px;padding:20px;max-width:1000px;margin:auto}
+.book{background:white;border-radius:13px;overflow:hidden;box-shadow:0 3px 12px #0001;text-align:center;padding-bottom:16px}
+.cover{height:155px;background:#174c3b;color:white;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;font-size:20px;font-weight:bold}
+.book h3{font-size:16px;margin:13px 7px}
+.book p{font-size:13px;color:#68766f;margin:7px}
+.price{font-weight:bold;color:#174c3b}
+.book button{background:#174c3b;color:white;border:0;border-radius:7px;padding:10px 17px;margin-top:10px;cursor:pointer}
+.empty{text-align:center;padding:25px;display:none}
+footer{background:#123c30;color:white;text-align:center;padding:25px;margin-top:35px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>📚 BOOKNEST INDIA</h1>
+<p>Read • Learn • Grow</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#categories">Categories</a>
+<a href="#books">E-Books</a>
+</nav>
+
+<section class="hero" id="home">
+<h2>Discover Your Next Book</h2>
+<p>Knowledge is just one click away.</p>
+<p>Explore digital books from different categories.</p>
+</section>
+
+<input class="search" id="search" placeholder="🔍 Search your favourite book..." oninput="filterBooks()">
+
+<h2 class="section" id="categories">Explore Categories</h2>
+<div class="categories">
+<button onclick="filterCat('All')">All</button>
+<button onclick="filterCat('Technology')">Technology</button>
+<button onclick="filterCat('Coding')">Coding</button>
+<button onclick="filterCat('Education')">Education</button>
+<button onclick="filterCat('Business')">Business</button>
+<button onclick="filterCat('General Knowledge')">GK</button>
+</div>
+
+<h2 class="section" id="books">Our E-Books</h2>
+
+<div class="books" id="bookList">
+<div class="book" data-cat="Technology">
+<div class="cover">AI &<br>TECHNOLOGY</div>
+<h3>AI Beginner Guide</h3>
+<p>Technology</p>
+<p class="price">₹49</p>
+<button onclick="details('AI Beginner Guide')">View Book</button>
+</div>
+
+<div class="book" data-cat="Coding">
+<div class="cover">LEARN<br>CODING</div>
+<h3>Python Basics</h3>
+<p>Coding</p>
+<p class="price">₹59</p>
+<button onclick="details('Python Basics')">View Book</button>
+</div>
+
+<div class="book" data-cat="Education">
+<div class="cover">SMART<br>STUDY</div>
+<h3>Study Skills</h3>
+<p>Education</p>
+<p class="price">₹39</p>
+<button onclick="details('Study Skills')">View Book</button>
+</div>
+
+<div class="book" data-cat="Business">
+<div class="cover">BUSINESS<br>IDEAS</div>
+<h3>Business Basics</h3>
+<p>Business</p>
+<p class="price">₹69</p>
+<button onclick="details('Business Basics')">View Book</button>
+</div>
+
+<div class="book" data-cat="General Knowledge">
+<div class="cover">GENERAL<br>KNOWLEDGE</div>
+<h3>GK for Beginners</h3>
+<p>General Knowledge</p>
+<p class="price">₹39</p>
+<button onclick="details('GK for Beginners')">View Book</button>
+</div>
+</div>
+
+<p class="empty" id="empty">No books found.</p>
+
+<footer>
+<h3>BOOKNEST INDIA</h3>
+<p>Your Digital Knowledge Store</p>
+<p>© 2026 BookNest India</p>
+</footer>
+
+<script>
+function details(name){
+alert(name + "\n\nBook details and purchasing will be available soon!");
+}
+function filterBooks(){
+let q=document.getElementById('search').value.toLowerCase();
+let books=document.querySelectorAll('.book');
+let count=0;
+books.forEach(b=>{
+let show=b.innerText.toLowerCase().includes(q);
+b.style.display=show?'block':'none';
+if(show)count++;
+});
+document.getElementById('empty').style.display=count?'none':'block';
+}
+function filterCat(cat){
+let books=document.querySelectorAll('.book');
+let count=0;
+books.forEach(b=>{
+let show=cat==='All'||b.dataset.cat===cat;
+b.style.display=show?'block':'none';
+if(show)count++;
+});
+document.getElementById('search').value='';
+document.getElementById('empty').style.display=count?'none':'block';
+document.getElementById('books').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
